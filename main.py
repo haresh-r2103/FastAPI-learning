@@ -1,3 +1,6 @@
+# To run fastapi : uv run fastapi dev
+
+
 from fastapi import FastAPI
 
 
