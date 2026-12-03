@@ -89,3 +89,23 @@ def delete_item(item_id: int):
         raise HTTPException(status_code=404, detail="Item not found")
 
     del db_users[item_id]
+
+
+
+# Search By filter 
+
+@app.get("/items", status_code=201)
+def search_items(
+    name: str | None = None
+) -> list[ItemResponse]:
+    
+    res = []
+
+    for item in db_users.values():
+        if name is None or name.lower in item["name"].lower():
+            res.append(item)
+    return res
+
+        
+        
+        
