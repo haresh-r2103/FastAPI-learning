@@ -126,5 +126,7 @@ app = FastAPI()
 def create_product_response(product: Product):
     return {
         "message": "Product created successfully",
-        "product": ProductResponseModel
+        "product": product
     }
+
+
